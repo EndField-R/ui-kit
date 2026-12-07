@@ -1,0 +1,100 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/google-sans-code/wght.css";
+@import "@fontsource-variable/google-sans-code/wght-italic.css";
+
+@import "./tokens.css";
+
+/* 通知库独立设置字体，与页面共用 Google Sans Code + Maple Mono 字体栈。 */
+[data-sonner-toaster].toaster {
+  font-family: var(--omv-font-family);
+}
+
+@layer base {
+  html, body, button, input, select, textarea, table, code, pre, kbd, samp {
+    font-family: var(--omv-font-family);
+  }
+  code, pre, kbd, samp {
+    font-variant-ligatures: none;
+    font-feature-settings: "calt" 0, "liga" 0;
+  }
+  * {
+    @apply border-border outline-ring/35 [scrollbar-width:thin] [scrollbar-color:color-mix(in_oklab,var(--muted-foreground)_16%,transparent)_transparent];
+  }
+  *:hover,
+  *:focus-visible {
+    @apply [scrollbar-color:color-mix(in_oklab,var(--muted-foreground)_36%,transparent)_transparent];
+  }
+  *::-webkit-scrollbar {
+    @apply size-2;
+  }
+  *::-webkit-scrollbar-track,
+  *::-webkit-scrollbar-corner {
+    @apply bg-transparent;
+  }
+  *::-webkit-scrollbar-button {
+    @apply hidden;
+  }
+  *::-webkit-scrollbar-thumb {
+    @apply rounded-full border-2 border-solid border-transparent bg-muted-foreground/15 bg-clip-padding;
+  }
+  *:hover::-webkit-scrollbar-thumb,
+  *:focus-visible::-webkit-scrollbar-thumb {
+    @apply bg-muted-foreground/35;
+  }
+  *::-webkit-scrollbar-thumb:hover,
+  *::-webkit-scrollbar-thumb:active {
+    @apply bg-muted-foreground/55;
+  }
+  /* Chromium 使用圆角滑块；其他浏览器沿用原生细滚动条。 */
+  @supports selector(::-webkit-scrollbar) {
+    *,
+    *:hover,
+    *:focus-visible {
+      @apply [scrollbar-width:auto] [scrollbar-color:auto];
+    }
+  }
+  h1 {
+    @apply tracking-[-0.02em] text-heading;
+  }
+  h2, h3 {
+    @apply tracking-[-0.01em] text-heading;
+  }
+  h4, h5, h6, strong, th {
+    @apply text-heading;
+  }
+  article, form:has(textarea) {
+    @apply bg-reading;
+  }
+  thead {
+    @apply bg-inset;
+  }
+  :not(pre) > code {
+    @apply rounded-[5px] bg-inset px-1.5 py-0.5 text-[0.9em];
+  }
+  pre {
+    @apply bg-code-block;
+  }
+  html,
+  body {
+    @apply bg-background font-sans text-sm text-foreground antialiased;
+    font-optical-sizing: auto;
+    text-rendering: optimizeLegibility;
+  }
+}
+
+/* 与现有 shadcn Scroll Area 共用静默、悬停及拖动态。 */
+@layer utilities {
+  [data-slot="scroll-area-scrollbar"] [data-slot="scroll-area-thumb"] {
+    @apply bg-muted-foreground/15 transition-colors duration-200 ease-in-out;
+  }
+  [data-slot="scroll-area"]:hover [data-slot="scroll-area-thumb"],
+  [data-slot="scroll-area"]:focus-within [data-slot="scroll-area-thumb"] {
+    @apply bg-muted-foreground/35;
+  }
+  [data-slot="scroll-area-scrollbar"]:hover [data-slot="scroll-area-thumb"],
+  [data-slot="scroll-area-scrollbar"][data-dragging] [data-slot="scroll-area-thumb"] {
+    @apply bg-muted-foreground/55;
+  }
+}
